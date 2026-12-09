@@ -1,0 +1,392 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CISISA Envíos 1.1.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_UY\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: cisisa-envios\n"
+
+msgid "CISISA Envíos requires WooCommerce to be active."
+msgstr "CISISA Envíos necesita WooCommerce activo."
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Add your API key in WooCommerce › CISISA Envíos."
+msgstr "Falta la llave de API en WooCommerce › CISISA Envíos."
+
+msgid "Could not reach CISISA: %s"
+msgstr "No hubo conexión con CISISA: %s"
+
+msgid "CISISA returned error %d."
+msgstr "CISISA respondió con error %d."
+
+msgid "CISISA Envíos only creates labels within Mexico."
+msgstr "CISISA Envíos solo genera guías dentro de México."
+
+msgid "This order already has a label."
+msgstr "Este pedido ya tiene guía."
+
+msgid "CISISA: label %1$s created with %2$s for $%3$s."
+msgstr "CISISA: guía %1$s generada con %2$s por $%3$s."
+
+msgid "(test key: not a real label)"
+msgstr "(llave de prueba: no es real)"
+
+msgid "Your order is on its way with %1$s. Tracking number: %2$s."
+msgstr "Tu pedido va en camino con %1$s. Número de guía: %2$s."
+
+msgid "Track it here: %s"
+msgstr "Rastréalo aquí: %s"
+
+msgid "CISISA: label created."
+msgstr "CISISA: guía generada."
+
+msgid "CISISA: the automatic label could not be created."
+msgstr "CISISA: no se pudo generar la guía automática."
+
+msgid "CISISA: %s is no longer available for this address. Create the label from the order with another option."
+msgstr "CISISA: %s ya no está disponible para esta dirección. Genera la guía desde el pedido con otra opción."
+
+msgid "CISISA Envíos"
+msgstr "CISISA Envíos"
+
+msgid "Quoting…"
+msgstr "Cotizando…"
+
+msgid "Get rates"
+msgstr "Cotizar envío"
+
+msgid "Get rates again"
+msgstr "Cotizar de nuevo"
+
+msgid "Creating…"
+msgstr "Generando…"
+
+msgid "Create label"
+msgstr "Generar guía"
+
+msgid "Chosen by the shopper"
+msgstr "Elegida por el comprador"
+
+msgid "day"
+msgstr "día"
+
+msgid "days"
+msgstr "días"
+
+msgid "Choose an option."
+msgstr "Elige una opción."
+
+msgid "Label created:"
+msgstr "Guía generada:"
+
+msgid "No response. Try again."
+msgstr "No hubo respuesta. Intenta de nuevo."
+
+msgid "Request the cancellation of this label? CISISA reviews it and, if it applies, refunds your balance."
+msgstr "¿Solicitar la cancelación de esta guía? CISISA la revisa y, si procede, te devuelve el saldo."
+
+msgid "Connect your account in %s."
+msgstr "Conecta tu cuenta en %s."
+
+msgid "WooCommerce › CISISA Envíos"
+msgstr "WooCommerce › CISISA Envíos"
+
+msgid "Tracking"
+msgstr "Guía"
+
+msgid "Test label: not real and not charged."
+msgstr "Guía de prueba: no es real ni se cobró."
+
+msgid "Cancellation requested."
+msgstr "Cancelación solicitada."
+
+msgid "Download label"
+msgstr "Descargar etiqueta"
+
+msgid "Track"
+msgstr "Rastrear"
+
+msgid "Request cancellation"
+msgstr "Solicitar cancelación"
+
+msgid "Remove test label"
+msgstr "Quitar guía de prueba"
+
+msgid "The shopper chose %s."
+msgstr "El comprador eligió %s."
+
+msgid "Test key: no real labels are created."
+msgstr "Llave de prueba: no se generan guías reales."
+
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+msgid "Order not found."
+msgstr "No encontramos el pedido."
+
+msgid "This order has no label."
+msgstr "Este pedido no tiene guía."
+
+msgid "Test label removed."
+msgstr "Guía de prueba quitada."
+
+msgid "CISISA: cancellation of label %s requested."
+msgstr "CISISA: cancelación de la guía %s solicitada."
+
+msgid "The label is not available yet. Try again in a few minutes."
+msgstr "La etiqueta todavía no está disponible. Intenta en unos minutos."
+
+msgid "Shipping:"
+msgstr "Envío:"
+
+msgid "Tracking number:"
+msgstr "Número de guía:"
+
+msgid "Tracking:"
+msgstr "Rastreo:"
+
+msgid "Shipping"
+msgstr "Envío"
+
+msgid "Track my package"
+msgstr "Rastrear mi paquete"
+
+msgid "Carrier"
+msgstr "Paquetería"
+
+msgid "Service"
+msgstr "Servicio"
+
+msgid "Estimated days"
+msgstr "Días estimados"
+
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+msgid "Your store is connected with CISISA."
+msgstr "Tu tienda quedó conectada con CISISA."
+
+msgid "The store could not be connected. Try again."
+msgstr "No se pudo conectar la tienda. Inténtalo de nuevo."
+
+msgid "That key does not have the right format. Copy the whole key from CISISA › Integraciones › API y MCP (it starts with cis_live_ or cis_test_)."
+msgstr "Esa llave no tiene el formato correcto. Cópiala completa desde CISISA › Integraciones › API y MCP (empieza con cis_live_ o cis_test_)."
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid "API key"
+msgstr "Llave de API"
+
+msgid "(saved)"
+msgstr "(guardada)"
+
+msgid "Create it in %s. With a cis_test_ key you can try everything without real labels or charges."
+msgstr "Créala en %s. Con una llave cis_test_ puedes probar todo sin generar guías reales ni cobros."
+
+msgid "Connected:"
+msgstr "Conectado:"
+
+msgid "balance $%s"
+msgstr "saldo $%s"
+
+msgid "test mode"
+msgstr "modo prueba"
+
+msgid "live mode"
+msgstr "modo real"
+
+msgid "Could not connect:"
+msgstr "No se pudo conectar:"
+
+msgid "Remove the saved key"
+msgstr "Quitar la llave guardada"
+
+msgid "Origin address"
+msgstr "Dirección de origen"
+
+msgid "My account default"
+msgstr "La predeterminada de mi cuenta"
+
+msgid "Where your parcels ship from. Addresses are managed in your CISISA account."
+msgstr "Desde donde salen tus paquetes. Las direcciones se administran en tu cuenta de CISISA."
+
+msgid "Package"
+msgstr "Paquete"
+
+msgid "The weight and dimensions of each product are used. Products without them use this box."
+msgstr "Se usa el peso y las medidas de cada producto. Si un producto no las tiene, se usa esta caja."
+
+msgid "Default box (cm)"
+msgstr "Caja por omisión (cm)"
+
+msgid "Length"
+msgstr "Largo"
+
+msgid "Width"
+msgstr "Ancho"
+
+msgid "Height"
+msgstr "Alto"
+
+msgid "Length × width × height."
+msgstr "Largo × ancho × alto."
+
+msgid "Default weight (kg)"
+msgstr "Peso por omisión (kg)"
+
+msgid "Per product without weight."
+msgstr "Por producto sin peso."
+
+msgid "Packaging weight (kg)"
+msgstr "Peso del empaque (kg)"
+
+msgid "Added to every shipment."
+msgstr "Se suma a cada envío."
+
+msgid "Contents"
+msgstr "Contenido"
+
+msgid "For example: Clothing, Cosmetics."
+msgstr "Por ejemplo: Ropa, Cosméticos."
+
+msgid "Insurance"
+msgstr "Seguro"
+
+msgid "Insure every shipment for the order value"
+msgstr "Asegurar cada envío por el valor del pedido"
+
+msgid "Prices at checkout"
+msgstr "Precios en el checkout"
+
+msgid "Cost adjustment"
+msgstr "Ajuste al costo"
+
+msgid "Percentage"
+msgstr "Porcentaje"
+
+msgid "Fixed amount"
+msgstr "Monto fijo"
+
+msgid "On top of what CISISA charges you. Use negative numbers to absorb part of the shipping."
+msgstr "Sobre lo que te cobra CISISA. Usa números negativos para absorber parte del envío."
+
+msgid "Rounding"
+msgstr "Redondeo"
+
+msgid "Round up to the next peso ($189.30 → $190)"
+msgstr "Redondear al peso siguiente ($189.30 → $190)"
+
+msgid "Options to show"
+msgstr "Opciones a mostrar"
+
+msgid "Cheapest first."
+msgstr "Las más baratas primero."
+
+msgid "Carriers"
+msgstr "Paqueterías"
+
+msgid "All"
+msgstr "Todas"
+
+msgid "Comma separated, for example: estafeta, dhl, fedex. Leave empty to show all."
+msgstr "Separadas por coma, por ejemplo: estafeta, dhl, fedex. Vacío muestra todas."
+
+msgid "Free shipping from"
+msgstr "Envío gratis desde"
+
+msgid "From this order amount, the cheapest option is free (you pay the label). 0 turns it off."
+msgstr "Con compras desde este monto, la opción más barata sale gratis (tú pagas la guía). 0 lo desactiva."
+
+msgid "Labels"
+msgstr "Guías"
+
+msgid "Create automatically"
+msgstr "Generar automáticamente"
+
+msgid "Create the label when the order becomes \"Processing\" (paid)"
+msgstr "Crear la guía cuando el pedido pase a «Procesando» (pagado)"
+
+msgid "Uses the carrier the shopper chose and is charged to your CISISA balance. When off, create it from each order."
+msgstr "Se usa la paquetería que eligió el comprador y se cobra de tu saldo de CISISA. Si está apagado, la generas desde cada pedido."
+
+msgid "When the label is created"
+msgstr "Al generar la guía"
+
+msgid "Send the shopper a note with the tracking number and link"
+msgstr "Enviar al comprador una nota con su número de guía y el enlace de rastreo"
+
+msgid "Mark the order as \"Completed\""
+msgstr "Marcar el pedido como «Completado»"
+
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+msgid "Inventory and orders"
+msgstr "Inventario y pedidos"
+
+msgid "Store connected with CISISA."
+msgstr "Tienda conectada con CISISA."
+
+msgid "Your orders arrive in CISISA › Pedidos de tienda."
+msgstr "Tus pedidos llegan a CISISA › Pedidos de tienda."
+
+msgid "Inventory: synced (CISISA is the main inventory; products are matched by SKU)."
+msgstr "Inventario: sincronizado (CISISA es el inventario principal; se compara por SKU)."
+
+msgid "Inventory: not synced."
+msgstr "Inventario: sin sincronizar."
+
+msgid "Manage"
+msgstr "Administrar"
+
+msgid "Turn it on in CISISA"
+msgstr "Activarlo en CISISA"
+
+msgid "Automatic labels are on here and also in CISISA › Integraciones. Turn one of them off so each order does not get two labels."
+msgstr "La guía automática está encendida aquí y también en CISISA › Integraciones. Apaga una de las dos para no generar dos guías por pedido."
+
+msgid "Connect the store to bring your orders into CISISA and sync inventory by SKU (what you sell here is deducted in CISISA, and what you adjust in CISISA is updated here)."
+msgstr "Conecta la tienda para llevar tus pedidos a CISISA y sincronizar el inventario por SKU (lo que vendes aquí se descuenta en CISISA y lo que ajustas en CISISA se actualiza aquí)."
+
+msgid "Connect inventory and orders"
+msgstr "Conectar inventario y pedidos"
+
+msgid "You will sign in to CISISA and then WooCommerce asks you to approve the connection. You come back to this screen when done. Your store must use https."
+msgstr "Te pedimos iniciar sesión en CISISA y después WooCommerce te pide autorizar la conexión. Al terminar regresas a esta pantalla. Tu tienda debe usar https."
+
+msgid "Save your API key to connect inventory and orders."
+msgstr "Guarda tu llave de API para conectar el inventario y los pedidos."
+
+msgid "Next step"
+msgstr "Siguiente paso"
+
+msgid "Add the CISISA Envíos method to your Mexico shipping zone in %s. Shoppers will see carriers with their price when they enter their postcode."
+msgstr "Agrega el método CISISA Envíos a tu zona de envío de México en %s. Tus compradores verán las paqueterías con su precio al escribir su código postal."
+
+msgid "WooCommerce › Settings › Shipping"
+msgstr "WooCommerce › Ajustes › Envío"
+
+msgid "Live carrier rates with your CISISA account. Prices and carriers are set in WooCommerce › CISISA Envíos."
+msgstr "Tarifas reales de paquetería con tu cuenta de CISISA. Los precios y las paqueterías se configuran en WooCommerce › CISISA Envíos."
+
+msgid "Name at checkout"
+msgstr "Nombre en el checkout"
+
+msgid "Shown before the carrier, for example \"Shipping: Estafeta Terrestre\"."
+msgstr "Se muestra antes de la paquetería, por ejemplo «Envío: Estafeta Terrestre»."
+
+msgid "free"
+msgstr "gratis"
+
+msgid "Live carrier rates at checkout and shipping labels from each order, with your CISISA account (Mexico)."
+msgstr "Tarifas reales de paquetería en el checkout y guías desde cada pedido, con tu cuenta de CISISA (México)."
+
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d día"
+msgstr[1] "%d días"

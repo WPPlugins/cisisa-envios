@@ -1,0 +1,17 @@
+.cisisa-box p { margin: 6px 0; }
+.cisisa-box .cisisa-carrier { font-weight: 600; font-size: 13px; }
+.cisisa-box .cisisa-tn code { font-size: 13px; user-select: all; }
+.cisisa-box .cisisa-tn span { color: #646970; }
+.cisisa-box .cisisa-actions { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.cisisa-box .cisisa-rates { position: relative; margin: 10px 0; display: grid; gap: 6px; max-height: 320px; overflow-y: auto; }
+.cisisa-box .cisisa-rate { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; align-items: center; padding: 7px 8px; border: 1px solid #dcdcde; border-radius: 4px; cursor: pointer; }
+.cisisa-box .cisisa-rate:has(input:checked) { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.cisisa-box .cisisa-rate input { margin: 0; grid-row: span 2; }
+.cisisa-box .cisisa-rate-name { font-weight: 600; }
+.cisisa-box .cisisa-rate-price { font-variant-numeric: tabular-nums; font-weight: 600; }
+.cisisa-box .cisisa-rate-days { grid-column: 2 / 4; color: #646970; font-size: 12px; }
+.cisisa-box .cisisa-create { width: 100%; text-align: center; }
+.cisisa-box .cisisa-msg { color: #0a7d33; min-height: 1em; }
+.cisisa-box .cisisa-msg.is-error { color: #b32d2e; }
+.cisisa-box .cisisa-test { color: #996800; font-size: 12px; }
+.cisisa-box .cisisa-cancel { color: #b32d2e; margin-top: 4px; }
