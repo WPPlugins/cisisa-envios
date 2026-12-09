@@ -127,6 +127,45 @@ class Cisisa_Api {
         return max(0, round($p, 2));
     }
 
+    /** Carriers that can be turned on or off in the settings (key = text searched in the carrier name). */
+    public static function known_carriers(): array {
+        return [
+            'dhl' => 'DHL', 'estafeta' => 'Estafeta', 'fedex' => 'FedEx', 'paquetexpress' => 'Paquetexpress', 'ups' => 'UPS',
+            'redpack' => 'Redpack', 'j&t' => 'J&T', '99' => '99 Minutos', 'ampm' => 'AMPM', 'usps' => 'USPS',
+        ];
+    }
+
+    /** Countries the plugin ships within (same country as the origin address). */
+    public static function supported_country(string $country): bool {
+        return in_array(strtoupper($country), ['MX', 'US'], true);
+    }
+
+    /** Postcode as CISISA expects it: 5 digits (US ZIP+4 is cut to 5). Empty if it is not valid. */
+    public static function clean_zip(string $zip, string $country): string {
+        $z = preg_replace('/\D/', '', $zip);
+        if (strtoupper($country) === 'US' && strlen($z) === 9) $z = substr($z, 0, 5);
+        return strlen($z) === 5 ? $z : '';
+    }
+
+    /** State as CISISA expects it: the name in Mexico (CMX → Ciudad de México), the 2-letter code in the USA. */
+    public static function state_for(string $country, string $code): string {
+        return strtoupper($country) === 'US' ? strtoupper($code) : self::state_name('MX', $code);
+    }
+
+    /** Store currency when it is not pesos (the API then returns store_price in that currency). */
+    public static function store_currency(): string {
+        $c = function_exists('get_woocommerce_currency') ? strtoupper((string)get_woocommerce_currency()) : 'MXN';
+        return $c === 'MXN' ? '' : $c;
+    }
+
+    /** Price of a rate in the store currency, or null when it cannot be converted. */
+    public static function rate_price(array $r): ?float {
+        $cur = self::store_currency();
+        if ($cur === '') return isset($r['price']) ? (float)$r['price'] : null;
+        if (isset($r['store_price']) && strtoupper((string)($r['store_currency'] ?? '')) === $cur) return (float)$r['store_price'];
+        return null;
+    }
+
     /** Keeps only the carriers chosen in the settings (empty = all). */
     public static function filter_carriers(array $rates): array {
         $want = array_filter(array_map('trim', explode(',', strtolower(self::get('carriers')))));

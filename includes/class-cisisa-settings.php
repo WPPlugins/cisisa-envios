@@ -43,7 +43,7 @@ class Cisisa_Settings {
             'round_up'          => !empty($in['round_up']) ? 'yes' : 'no',
             'max_options'       => (string)min(20, max(1, (int)($in['max_options'] ?? 4))),
             'free_shipping_min' => $num('free_shipping_min', 0),
-            'carriers'          => (string)($in['carriers'] ?? ''),
+            'carriers'          => implode(',', array_values(array_intersect(array_map('strval', (array)($in['carriers'] ?? [])), array_keys(Cisisa_Api::known_carriers())))),
             'auto_create'       => !empty($in['auto_create']) ? 'yes' : 'no',
             'complete_on_create'=> !empty($in['complete_on_create']) ? 'yes' : 'no',
             'notify_customer'   => !empty($in['notify_customer']) ? 'yes' : 'no',
@@ -137,7 +137,7 @@ class Cisisa_Settings {
                                 <option value=""><?php esc_html_e('My account default', 'cisisa-envios'); ?></option>
                                 <?php foreach ($addresses as $ad): ?>
                                     <option value="<?php echo esc_attr($ad['id'] ?? ''); ?>" <?php selected($s['origin_address_id'], $ad['id'] ?? ''); ?>>
-                                        <?php echo esc_html(trim((string)($ad['name'] ?? '')) . ' — ' . ($ad['street'] ?? '') . ', CP ' . ($ad['zip'] ?? '')); ?>
+                                        <?php echo esc_html(trim((string)($ad['name'] ?? '')) . ' — ' . ($ad['street'] ?? '') . ', ' . (($ad['country'] ?? 'MX') === 'US' ? 'ZIP ' . ($ad['zip'] ?? '') . ', USA' : 'CP ' . ($ad['zip'] ?? ''))); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -166,10 +166,15 @@ class Cisisa_Settings {
                         + <input type="text" name="cisisa[markup_percent]" value="<?php echo $val('markup_percent'); // phpcs:ignore ?>" size="5" aria-label="<?php esc_attr_e('Percentage', 'cisisa-envios'); ?>"> %
                         + $<input type="text" name="cisisa[markup_fixed]" value="<?php echo $val('markup_fixed'); // phpcs:ignore ?>" size="6" aria-label="<?php esc_attr_e('Fixed amount', 'cisisa-envios'); ?>">
                         <p class="description"><?php esc_html_e('On top of what CISISA charges you. Use negative numbers to absorb part of the shipping.', 'cisisa-envios'); ?></p></td></tr>
-                    <tr><th scope="row"><?php esc_html_e('Rounding', 'cisisa-envios'); ?></th><td><label><input type="checkbox" name="cisisa[round_up]" value="1" <?php echo $chk('round_up'); // phpcs:ignore ?>> <?php esc_html_e('Round up to the next peso ($189.30 → $190)', 'cisisa-envios'); ?></label></td></tr>
+                    <tr><th scope="row"><?php esc_html_e('Rounding', 'cisisa-envios'); ?></th><td><label><input type="checkbox" name="cisisa[round_up]" value="1" <?php echo $chk('round_up'); // phpcs:ignore ?>> <?php esc_html_e('Round up to the next whole unit ($189.30 → $190)', 'cisisa-envios'); ?></label></td></tr>
                     <tr><th scope="row"><label for="cisisa_mo"><?php esc_html_e('Options to show', 'cisisa-envios'); ?></label></th><td><input type="number" id="cisisa_mo" name="cisisa[max_options]" value="<?php echo $val('max_options'); // phpcs:ignore ?>" min="1" max="20" style="width:70px"> <span class="description"><?php esc_html_e('Cheapest first.', 'cisisa-envios'); ?></span></td></tr>
-                    <tr><th scope="row"><label for="cisisa_cr"><?php esc_html_e('Carriers', 'cisisa-envios'); ?></label></th><td><input type="text" id="cisisa_cr" name="cisisa[carriers]" value="<?php echo $val('carriers'); // phpcs:ignore ?>" class="regular-text" placeholder="<?php esc_attr_e('All', 'cisisa-envios'); ?>">
-                        <p class="description"><?php esc_html_e('Comma separated, for example: estafeta, dhl, fedex. Leave empty to show all.', 'cisisa-envios'); ?></p></td></tr>
+                    <tr><th scope="row"><label for="cisisa_cr"><?php esc_html_e('Carriers', 'cisisa-envios'); ?></label></th><td><fieldset id="cisisa_cr">
+                        <?php $on = array_filter(array_map('trim', explode(',', strtolower(Cisisa_Api::get('carriers'))))); ?>
+                        <?php foreach (Cisisa_Api::known_carriers() as $ck => $cn): ?>
+                            <label style="display:inline-block;min-width:130px;margin:0 8px 6px 0"><input type="checkbox" name="cisisa[carriers][]" value="<?php echo esc_attr($ck); ?>" <?php checked(in_array($ck, $on, true)); ?>> <?php echo esc_html($cn); ?></label>
+                        <?php endforeach; ?>
+                        </fieldset>
+                        <p class="description"><?php esc_html_e('Mark the carriers your shoppers can choose. With none marked, all carriers with coverage are shown.', 'cisisa-envios'); ?></p></td></tr>
                     <tr><th scope="row"><label for="cisisa_fs"><?php esc_html_e('Free shipping from', 'cisisa-envios'); ?></label></th><td>$<input type="text" id="cisisa_fs" name="cisisa[free_shipping_min]" value="<?php echo $val('free_shipping_min'); // phpcs:ignore ?>" size="8">
                         <p class="description"><?php esc_html_e('From this order amount, the cheapest option is free (you pay the label). 0 turns it off.', 'cisisa-envios'); ?></p></td></tr>
                 </table>

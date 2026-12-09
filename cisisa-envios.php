@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       CISISA Envíos
  * Plugin URI:        https://ship.cisisa.com.mx
- * Description:       Live carrier rates at checkout and shipping labels from each order, with your CISISA account (Mexico).
- * Version:           1.1.0
+ * Description:       Live carrier rates at checkout and shipping labels from each order, with your CISISA account (Mexico and the USA).
+ * Version:           1.2.0
  * Author:            CISISA
  * Author URI:        https://cisisa.com.mx
  * Text Domain:       cisisa-envios
@@ -19,7 +19,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('CISISA_ENVIOS_VERSION', '1.1.0');
+define('CISISA_ENVIOS_VERSION', '1.2.0');
 define('CISISA_ENVIOS_FILE', __FILE__);
 define('CISISA_ENVIOS_DIR', plugin_dir_path(__FILE__));
 define('CISISA_ENVIOS_URL', plugin_dir_url(__FILE__));

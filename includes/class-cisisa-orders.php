@@ -47,8 +47,8 @@ class Cisisa_Orders {
 
     /** Quote body with the order's full address. */
     private static function quote_body(WC_Order $order) {
-        $country = $order->get_shipping_country() ?: $order->get_billing_country();
-        if ($country && strtoupper($country) !== 'MX') return new WP_Error('country', __('CISISA Envíos only creates labels within Mexico.', 'cisisa-envios'));
+        $country = strtoupper((string)($order->get_shipping_country() ?: $order->get_billing_country()) ?: 'MX');
+        if (!Cisisa_Api::supported_country($country)) return new WP_Error('country', __('CISISA Envíos creates labels within Mexico or within the USA.', 'cisisa-envios'));
         $get = function ($f) use ($order) {
             $sv = $order->{'get_shipping_' . $f}();
             return $sv !== '' ? $sv : (method_exists($order, 'get_billing_' . $f) ? $order->{'get_billing_' . $f}() : '');
@@ -70,8 +70,9 @@ class Cisisa_Orders {
                 'street'    => $get('address_1'),
                 'reference' => $get('address_2'),
                 'city'      => $get('city'),
-                'state'     => Cisisa_Api::state_name('MX', $get('state')),
-                'zip'       => preg_replace('/\D/', '', $get('postcode')),
+                'state'     => Cisisa_Api::state_for($country, $get('state')),
+                'zip'       => Cisisa_Api::clean_zip($get('postcode'), $country) ?: preg_replace('/\D/', '', $get('postcode')),
+                'country'   => $country,
             ],
             'packages'  => [Cisisa_Api::build_package($lines)],
             'content'   => Cisisa_Api::get('content') ?: 'Mercancía',
@@ -79,7 +80,7 @@ class Cisisa_Orders {
         ];
         $origin = Cisisa_Api::get('origin_address_id');
         if ($origin !== '') $body['origin'] = ['address_id' => $origin];
-        if (Cisisa_Api::get('insure') === 'yes' && $value > 0) { $body['insurance'] = true; $body['declared_value'] = round($value, 2); }
+        if (Cisisa_Api::get('insure') === 'yes' && $value > 0 && $country === 'MX') { $body['insurance'] = true; $body['declared_value'] = round($value, 2); }
         return $body;
     }
 

@@ -4,7 +4,7 @@ Tags: shipping, mexico, shipping rates, shipping labels, envios
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,7 +55,13 @@ Yes. Rates and labels come from your CISISA account, and labels are charged to i
 From each product (Shipping tab). Products without them use the default box from the plugin settings. Store units (kg, lb, cm, in) are converted automatically.
 
 = Does it work for shipments in the USA? =
-Not yet in this plugin: it quotes and creates labels for shipments within Mexico. USA shipments (USPS and FedEx) are available from your CISISA account at ship.cisisa.com.mx.
+Yes. Shipments within the USA (USPS, FedEx and more) are quoted and created when your origin address is in the USA and your CISISA account has shipments outside Mexico turned on (ask CISISA support). Shipments between Mexico and the USA are not supported yet in the plugin.
+
+= My store charges in dollars. What price do shoppers see? =
+CISISA charges your balance in Mexican pesos. If your store uses another currency, the plugin shows each rate converted to your store currency with the day's exchange rate, plus your adjustment.
+
+= Can I choose which carriers shoppers see? =
+Yes. In WooCommerce › CISISA Envíos mark the carriers to offer. With none marked, every carrier with coverage is shown.
 
 = How is inventory synced? =
 Use "Connect inventory and orders" in WooCommerce › CISISA Envíos, then turn on inventory in CISISA › Integraciones. CISISA becomes the main inventory and products are matched by SKU.
@@ -70,6 +76,11 @@ Only if automatic labels are on both in this plugin and in CISISA › Integracio
 3. Settings: API key, origin address, package, prices and labels.
 
 == Changelog ==
+
+= 1.2.0 =
+* Shipments within the USA (USPS, FedEx and more) when your origin address is in the USA.
+* Rates at checkout in your store currency when it is not Mexican pesos.
+* Choose the carriers shoppers see with checkboxes.
 
 = 1.1.0 =
 * Connect inventory and orders with CISISA from WordPress.

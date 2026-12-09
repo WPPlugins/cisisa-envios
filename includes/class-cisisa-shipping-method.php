@@ -31,9 +31,10 @@ class Cisisa_Shipping_Method extends WC_Shipping_Method {
 
     public function calculate_shipping($package = []) {
         $dest = $package['destination'] ?? [];
-        if (strtoupper((string)($dest['country'] ?? 'MX')) !== 'MX') return;
-        $zip = preg_replace('/\D/', '', (string)($dest['postcode'] ?? ''));
-        if (strlen($zip) !== 5) return;
+        $country = strtoupper((string)($dest['country'] ?? 'MX'));
+        if (!Cisisa_Api::supported_country($country)) return;
+        $zip = Cisisa_Api::clean_zip((string)($dest['postcode'] ?? ''), $country);
+        if ($zip === '') return;
         if (Cisisa_Api::get('api_key') === '') return;
 
         $lines = [];
@@ -45,7 +46,7 @@ class Cisisa_Shipping_Method extends WC_Shipping_Method {
         if (!$lines) return;
         $pkg = Cisisa_Api::build_package($lines);
 
-        $rates = $this->quote($zip, $pkg, $subtotal, $dest);
+        $rates = $this->quote($zip, $pkg, $subtotal, $dest, $country);
         if (!$rates) return;
 
         $rates = Cisisa_Api::filter_carriers($rates);
@@ -71,28 +72,30 @@ class Cisisa_Shipping_Method extends WC_Shipping_Method {
                     'cisisa_carrier' => (string)$r['carrier'],
                     'cisisa_service' => (string)$r['service'],
                     'cisisa_days'    => $days,
-                    '_cisisa_cost'   => (float)$r['price'],
+                    '_cisisa_cost'   => (float)($r['cost_mxn'] ?? $r['price']),
                 ],
             ]);
         }
     }
 
     /** Estimate (postcode only), cached for 6 hours so it is not repeated on every reload. */
-    private function quote(string $zip, array $pkg, float $value, array $dest): array {
+    private function quote(string $zip, array $pkg, float $value, array $dest, string $country): array {
         $insure = Cisisa_Api::get('insure') === 'yes' && $value > 0;
         $body = [
             'estimate'    => true,
             'destination' => array_filter([
                 'zip'   => $zip,
                 'city'  => (string)($dest['city'] ?? ''),
-                'state' => Cisisa_Api::state_name('MX', (string)($dest['state'] ?? '')),
+                'state' => Cisisa_Api::state_for($country, (string)($dest['state'] ?? '')),
+                'country' => $country,
             ]),
             'packages'    => [$pkg],
             'content'     => Cisisa_Api::get('content') ?: 'Mercancía',
         ];
         $origin = Cisisa_Api::get('origin_address_id');
         if ($origin !== '') $body['origin'] = ['address_id' => $origin];
-        if ($insure) { $body['insurance'] = true; $body['declared_value'] = round($value, 2); }
+        if ($insure && $country === 'MX') { $body['insurance'] = true; $body['declared_value'] = round($value, 2); }
+        if (Cisisa_Api::store_currency() !== '') $body['currency'] = Cisisa_Api::store_currency();
 
         $ck = 'cisisa_q_' . md5(wp_json_encode([$body, Cisisa_Api::get('api_key')]));
         $cached = get_transient($ck);
@@ -107,7 +110,9 @@ class Cisisa_Shipping_Method extends WC_Shipping_Method {
         $rates = [];
         foreach ((array)($r['data']['rates'] ?? []) as $x) {
             if (!isset($x['price'], $x['carrier'])) continue;
-            $rates[] = ['carrier' => (string)$x['carrier'], 'service' => (string)($x['service'] ?? ''), 'price' => (float)$x['price'], 'days' => (int)($x['days'] ?? 0)];
+            $price = Cisisa_Api::rate_price($x);
+            if ($price === null) continue; // no exchange rate for the store currency: better no option than a wrong price
+            $rates[] = ['carrier' => (string)$x['carrier'], 'service' => (string)($x['service'] ?? ''), 'price' => $price, 'cost_mxn' => (float)$x['price'], 'days' => (int)($x['days'] ?? 0)];
         }
         set_transient($ck, $rates, 6 * HOUR_IN_SECONDS);
         return $rates;

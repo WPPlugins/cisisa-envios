@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: CISISA Envíos 1.1.0\n"
+"Project-Id-Version: CISISA Envíos 1.2.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -23,8 +23,8 @@ msgstr "No hubo conexión con CISISA: %s"
 msgid "CISISA returned error %d."
 msgstr "CISISA respondió con error %d."
 
-msgid "CISISA Envíos only creates labels within Mexico."
-msgstr "CISISA Envíos solo genera guías dentro de México."
+msgid "CISISA Envíos creates labels within Mexico or within the USA."
+msgstr "CISISA Envíos genera guías dentro de México o dentro de Estados Unidos."
 
 msgid "This order already has a label."
 msgstr "Este pedido ya tiene guía."
@@ -278,8 +278,8 @@ msgstr "Sobre lo que te cobra CISISA. Usa números negativos para absorber parte
 msgid "Rounding"
 msgstr "Redondeo"
 
-msgid "Round up to the next peso ($189.30 → $190)"
-msgstr "Redondear al peso siguiente ($189.30 → $190)"
+msgid "Round up to the next whole unit ($189.30 → $190)"
+msgstr "Redondear hacia arriba al entero siguiente ($189.30 → $190)"
 
 msgid "Options to show"
 msgstr "Opciones a mostrar"
@@ -290,11 +290,8 @@ msgstr "Las más baratas primero."
 msgid "Carriers"
 msgstr "Paqueterías"
 
-msgid "All"
-msgstr "Todas"
-
-msgid "Comma separated, for example: estafeta, dhl, fedex. Leave empty to show all."
-msgstr "Separadas por coma, por ejemplo: estafeta, dhl, fedex. Vacío muestra todas."
+msgid "Mark the carriers your shoppers can choose. With none marked, all carriers with coverage are shown."
+msgstr "Marca las paqueterías que tus compradores pueden elegir. Si no marcas ninguna, se muestran todas las que tengan cobertura."
 
 msgid "Free shipping from"
 msgstr "Envío gratis desde"
@@ -383,8 +380,8 @@ msgstr "Se muestra antes de la paquetería, por ejemplo «Envío: Estafeta Terre
 msgid "free"
 msgstr "gratis"
 
-msgid "Live carrier rates at checkout and shipping labels from each order, with your CISISA account (Mexico)."
-msgstr "Tarifas reales de paquetería en el checkout y guías desde cada pedido, con tu cuenta de CISISA (México)."
+msgid "Live carrier rates at checkout and shipping labels from each order, with your CISISA account (Mexico and the USA)."
+msgstr "Tarifas reales de paquetería en el checkout y guías desde cada pedido, con tu cuenta de CISISA (México y Estados Unidos)."
 
 msgid "%d day"
 msgid_plural "%d days"
